@@ -1,0 +1,173 @@
+===============================================================================
+               COMPILATION INSTRUCTIONS
+         Train Ticket Reservation System - C Project
+===============================================================================
+
+This document provides instructions to compile and run the
+Train Ticket Reservation System on different platforms.
+
+PREREQUISITES:
+--------------
+1. C Compiler (GCC recommended)
+2. Text editor or IDE (optional)
+3. Command line/terminal access
+
+===============================================================================
+FOR WINDOWS USERS:
+===============================================================================
+
+METHOD 1: Using GCC (MinGW)
+---------------------------
+1. Install MinGW from: https://sourceforge.net/projects/mingw/
+2. Add MinGW to system PATH
+3. Open Command Prompt
+4. Navigate to project directory:
+   > cd C:\path\to\project\folder
+5. Compile the program:
+   > gcc train_ticket_system.c -o train_ticket.exe
+6. Run the program:
+   > train_ticket.exe
+
+METHOD 2: Using Code::Blocks IDE
+---------------------------------
+1. Download and install Code::Blocks
+2. Create new project: File → New → Project
+3. Select "Console application" → Choose C
+4. Add train_ticket_system.c to project
+5. Build and Run (F9)
+
+METHOD 3: Using Dev-C++
+------------------------
+1. Download and install Dev-C++
+2. Create new project: File → New → Project
+3. Select "Console Application"
+4. Add train_ticket_system.c to project
+5. Compile and Run (F11)
+
+===============================================================================
+FOR LINUX/MAC USERS:
+===============================================================================
+
+METHOD 1: Using GCC in Terminal
+--------------------------------
+1. Open Terminal
+2. Navigate to project directory:
+   $ cd /path/to/project/folder
+3. Compile the program:
+   $ gcc train_ticket_system.c -o train_ticket
+4. Run the program:
+   $ ./train_ticket
+
+METHOD 2: Using Makefile (Alternative)
+--------------------------------------
+1. Create a file named "Makefile" in project directory with content:
+   CC = gcc
+   CFLAGS = -Wall -g
+   TARGET = train_ticket
+   
+   all: $(TARGET)
+   
+   $(TARGET): train_ticket_system.c
+	   $(CC) $(CFLAGS) -o $(TARGET) train_ticket_system.c
+   
+   clean:
+	   rm -f $(TARGET) *.o
+   
+   run: $(TARGET)
+	   ./$(TARGET)
+   
+   .PHONY: all clean run
+
+2. Compile:
+   $ make
+3. Run:
+   $ make run
+4. Clean:
+   $ make clean
+
+===============================================================================
+FOR ALL PLATFORMS - STEP BY STEP:
+===============================================================================
+
+STEP 1: Verify Compiler Installation
+------------------------------------
+Open terminal/command prompt and type:
+  > gcc --version
+If version info appears, GCC is installed correctly.
+
+STEP 2: Prepare Files
+---------------------
+Ensure these files are in the same directory:
+1. train_ticket_system.c
+2. TicketInfo.txt (will be created if not exists)
+
+STEP 3: Compilation
+-------------------
+Run the appropriate command for your system:
+- Windows:   gcc train_ticket_system.c -o train_ticket.exe
+- Linux/Mac: gcc train_ticket_system.c -o train_ticket
+
+STEP 4: Execution
+-----------------
+Run the executable:
+- Windows:   train_ticket.exe
+- Linux/Mac: ./train_ticket
+
+===============================================================================
+COMMON COMPILATION FLAGS:
+===============================================================================
+
+Recommended compilation with all warnings:
+  gcc -Wall -Wextra -pedantic -o train_ticket train_ticket_system.c
+
+For debugging (adds debug symbols):
+  gcc -g -o train_ticket train_ticket_system.c
+
+For optimization:
+  gcc -O2 -o train_ticket train_ticket_system.c
+
+===============================================================================
+TROUBLESHOOTING:
+===============================================================================
+
+ISSUE 1: "gcc is not recognized"
+SOLUTION: Install GCC/MinGW and add to PATH
+
+ISSUE 2: "Permission denied" on Linux/Mac
+SOLUTION: Make executable: chmod +x train_ticket
+
+ISSUE 3: "File not found" error
+SOLUTION: Ensure all files are in same directory
+
+ISSUE 4: Program crashes or doesn't start
+SOLUTION: Compile with debug flag and check for errors
+
+ISSUE 5: Data not saving
+SOLUTION: Check file permissions in directory
+
+===============================================================================
+TESTING THE PROGRAM:
+===============================================================================
+
+After successful compilation, test these features:
+1. Run the program and check menu appears
+2. Select option 5 to view available trains
+3. Book a ticket (option 1)
+4. View all tickets (option 4)
+5. Cancel a ticket (option 2)
+6. Search for ticket (option 3)
+7. Exit (option 6) - verify data is saved
+
+Check that "TicketInfo.txt" is created/updated with your data.
+
+===============================================================================
+CONTACT & SUPPORT:
+===============================================================================
+
+For issues with compilation or running the program,
+please ensure you have:
+1. Proper C compiler installed
+2. All files in same directory
+3. Sufficient permissions to read/write files
+
+===============================================================================
